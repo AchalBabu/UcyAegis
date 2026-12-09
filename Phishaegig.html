@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhisAegis | Advanced Phishing Protection</title>
+  <meta name="description" content="PhisAegis by UcyAegis - Intelligent phishing detection and response.">
+  <meta name="theme-color" content="#080b12">
+
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --ph-blue: #4c8dff;
+  --ph-cyan: #21d4fd;
+}
+
+.ph-hero {
+  padding: 100px 0 76px;
+  background: radial-gradient(ellipse at 78% 35%,rgba(35,105,220,.19),transparent 42%),#080b12;
+  overflow: hidden;
+}
+
+.ph-hero-grid {
+  display: grid;
+  grid-template-columns: 1.04fr .96fr;
+  gap: 54px;
+  align-items: center;
+}
+
+.ph-kicker {
+  color: #8db9ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.ph-hero h1 {
+  font-family: Manrope,sans-serif;
+  font-size: clamp(42px,6vw,76px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  margin: 22px 0;
+}
+
+.ph-gradient {
+  background: linear-gradient(100deg,#eaf2ff,#83b5ff,#36d8ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ph-lead {
+  color: #aeb9ca;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.ph-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.ph-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(76,141,255,.28);
+  background: rgba(47,123,239,.12);
+  color: #9dc3ff;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ph-visual {
+  min-height: 420px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ph-orbit {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(76,141,255,.2);
+  border-radius: 50%;
+  box-shadow: 0 0 70px rgba(36,113,255,.12);
+}
+
+.ph-shield {
+  position: relative;
+  width: 178px;
+  height: 178px;
+  border-radius: 42px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,#172d4d,#0b1424);
+  border: 1px solid rgba(111,174,255,.42);
+  box-shadow: 0 25px 90px rgba(0,0,0,.5);
+}
+
+.ph-shield img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+}
+
+.ph-float {
+  position: absolute;
+  padding: 13px 16px;
+  background: #101b2d;
+  border: 1px solid rgba(107,161,236,.24);
+  border-radius: 12px;
+  color: #dce8fa;
+  font-size: 12px;
+}
+
+.ph-float i {
+  color: #58a2ff;
+  margin-right: 8px;
+}
+
+.ph-float.one { top: 50px; left: 0; }
+.ph-float.two { right: 0; top: 145px; }
+.ph-float.three { bottom: 42px; left: 15px; }
+
+.ph-section {
+  padding: 88px 0;
+}
+
+.ph-section.dark {
+  background: #0b111d;
+}
+
+.ph-section-head {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.ph-section-head h2 {
+  font-family: Manrope,sans-serif;
+  font-size: clamp(30px,4vw,46px);
+  margin: 14px 0;
+}
+
+.ph-section-head p {
+  color: #aab6c8;
+  line-height: 1.8;
+}
+
+.ph-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.ph-feature {
+  padding: 26px;
+  border: 1px solid rgba(130,160,200,.15);
+  border-radius: 16px;
+  background: linear-gradient(145deg,#16243a,#0c1421);
+  transition: .3s;
+}
+
+.ph-feature:hover {
+  transform: translateY(-6px);
+  border-color: #4c8dff;
+}
+
+.ph-feature-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(54,132,255,.13);
+  color: #77b2ff;
+  font-size: 19px;
+  margin-bottom: 20px;
+}
+
+.ph-feature h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.ph-feature p {
+  color: #9eacbf;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.ph-workflow {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.ph-step {
+  padding: 28px;
+  border-radius: 16px;
+  background: #101a2b;
+  border: 1px solid rgba(118,158,216,.16);
+}
+
+.ph-step-num {
+  color: #67a8ff;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.ph-step p {
+  color: #9eacbf;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.ph-dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.ph-dashboard-copy h2 {
+  font: 800 clamp(30px,4vw,44px)/1.15 Manrope,sans-serif;
+  margin: 16px 0;
+}
+
+.ph-dashboard-copy p {
+  color: #aab6c8;
+  line-height: 1.8;
+}
+
+.ph-dash {
+  padding: 20px;
+  border: 1px solid rgba(107,161,236,.24);
+  border-radius: 18px;
+  background: linear-gradient(145deg,#14233a,#0c1422);
+}
+
+.ph-dash-top {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ph-metrics {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.ph-metric {
+  padding: 15px;
+  border-radius: 11px;
+  background: rgba(255,255,255,.045);
+}
+
+.ph-metric strong {
+  display: block;
+  font: 800 25px Manrope,sans-serif;
+}
+
+.ph-metric span {
+  color: #91a2b9;
+  font-size: 10px;
+}
+
+.ph-alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  margin-top: 9px;
+  background: rgba(255,255,255,.035);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.ph-alert i { color: #ffb45e; }
+
+.ph-cta {
+  text-align: center;
+  padding: 76px 24px;
+  border: 1px solid rgba(83,145,255,.22);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 0%,rgba(51,125,255,.2),transparent 65%),#0e192a;
+}
+
+.ph-cta h2 {
+  font: 800 clamp(30px,4vw,46px)/1.15 Manrope,sans-serif;
+  margin: 14px 0;
+}
+
+.ph-cta p {
+  color: #a8b6ca;
+  max-width: 620px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+@media(max-width:900px) {
+  .ph-hero-grid,.ph-dashboard {
+    grid-template-columns: 1fr;
+  }
+  .ph-feature-grid,.ph-workflow {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  .ph-hero { padding: 65px 0; }
+  .ph-hero h1 { font-size: 44px; }
+  .ph-feature-grid,.ph-workflow {
+    grid-template-columns: 1fr;
+  }
+  .ph-visual { min-height: 310px; }
+  .ph-orbit { width: 270px;height: 270px; }
+  .ph-shield { width: 140px;height: 140px; }
+  .ph-shield img { width: 90px;height: 90px; }
+  .ph-section { padding: 64px 0; }
+  .ph-metrics { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div class="launch-bar">
+  <div class="launch-bar-inner">
+    <span class="launch-bar-dot"></span>
+    <span><strong>PhisAegis</strong> — Intelligent phishing defence by UcyAegis.</span>
+    <a href="contact.html">Request early access →</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+
+    <a class="brand" href="index.html">
+      <img src="assets/ucyaegis-logo.jpeg" width="40" height="40" alt="">
+      <span>UCYAEGIS</span>
+    </a>
+
+    <button class="nav-toggle" type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="nav-links" id="primary-navigation">
+      <a href="index.html">Home</a>
+
+      <div class="dropdown">
+        <a href="products.html" class="dropdown-toggle">Products ▾</a>
+        <div class="dropdown-content">
+          <a href="products.html">All Products</a>
+          <a href="phishaegis.html">PhisAegis</a>
+        </div>
+      </div>
+
+      <a href="services.html">Services</a>
+      <a href="https://training.ucyaegis.pro">Training</a>
+      <a href="resources.html">Resources</a>
+      <a href="about.html">Company</a>
+      <a href="careers.html">Careers</a>
+      <a class="nav-cta" href="contact.html">Talk to us ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+
+<section class="ph-hero">
+  <div class="section-inner ph-hero-grid">
+
+    <div>
+      <span class="ph-kicker">UCYAEGIS FLAGSHIP PRODUCT</span>
+
+      <div style="margin-top:22px">
+        <span class="ph-status">● IN DEVELOPMENT · EARLY ACCESS</span>
+      </div>
+
+      <h1>
+        Make phishing
+        <span class="ph-gradient">harder to get through.</span>
+      </h1>
+
+      <p class="ph-lead">
+        Meet PhisAegis — a phishing detection and response product
+        designed to help organisations identify suspicious links,
+        email threats and brand impersonation before they become
+        bigger problems.
+      </p>
+
+      <div class="ph-actions">
+        <a class="button primary" href="contact.html">
+          Request early access →
+        </a>
+
+        <a class="button secondary" href="#capabilities">
+          Explore capabilities ↓
+        </a>
+      </div>
+    </div>
+
+    <div class="ph-visual">
+      <div class="ph-orbit"></div>
+
+      <div class="ph-shield">
+        <img src="assets/phisaegis.jpg" alt="PhisAegis logo">
+      </div>
+
+      <div class="ph-float one">
+        <i class="fa-solid fa-link"></i>
+        Suspicious URL analysis
+      </div>
+
+      <div class="ph-float two">
+        <i class="fa-solid fa-shield-halved"></i>
+        Threat intelligence
+      </div>
+
+      <div class="ph-float three">
+        <i class="fa-solid fa-chart-simple"></i>
+        Risk reporting
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="ph-section dark" id="capabilities">
+  <div class="section-inner">
+
+    <div class="ph-section-head">
+      <span class="ph-kicker">PRODUCT CAPABILITIES</span>
+      <h2>
+        Intelligent protection.
+        <span class="ph-gradient">Clear visibility.</span>
+      </h2>
+      <p>
+        PhisAegis is being designed around the phishing risks
+        organisations face across email, links and digital identity.
+      </p>
+    </div>
+
+    <div class="ph-feature-grid">
+
+      <article class="ph-feature">
+        <div class="ph-feature-icon"><i class="fa-solid fa-link"></i></div>
+        <h3>URL Threat Analysis</h3>
+        <p>Assess suspicious links and identify signals associated with phishing, malicious redirects and deceptive destinations.</p>
+      </article>
+
+      <article class="ph-feature">
+        <div class="ph-feature-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <h3>Email Threat Scanning</h3>
+        <p>Review suspicious email indicators and identify potential social-engineering attempts.</p>
+      </article>
+
+      <article class="ph-feature">
+        <div class="ph-feature-icon"><i class="fa-solid fa-user-secret"></i></div>
+        <h3>Brand Impersonation</h3>
+        <p>Monitor suspicious domains and lookalike brand activity that could mislead customers or employees.</p>
+      </article>
+
+      <article class="ph-feature">
+        <div class="ph-feature-icon"><i class="fa-solid fa-bell"></i></div>
+        <h3>Threat Alerts</h3>
+        <p>Bring relevant findings into a clearer alerting workflow so teams can prioritise what needs attention.</p>
+      </article>
+
+      <article class="ph-feature">
+        <div class="ph-feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+        <h3>Risk Reporting</h3>
+        <p>Turn detection activity into understandable summaries that help teams track security trends.</p>
+      </article>
+
+      <article class="ph-feature">
+        <div class="ph-feature-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>Security Awareness</h3>
+        <p>Support a broader view of phishing exposure and employee awareness.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="ph-section">
+  <div class="section-inner">
+
+    <div class="ph-section-head">
+      <span class="ph-kicker">HOW IT WORKS</span>
+      <h2>From detection to <span class="ph-gradient">response.</span></h2>
+      <p>A simple workflow designed to help security teams understand and respond to phishing threats.</p>
+    </div>
+
+    <div class="ph-workflow">
+
+      <article class="ph-step">
+        <span class="ph-step-num">01 / DETECT</span>
+        <h3>Identify suspicious activity</h3>
+        <p>Review suspicious URLs, email indicators and possible impersonation signals.</p>
+      </article>
+
+      <article class="ph-step">
+        <span class="ph-step-num">02 / ANALYSE</span>
+        <h3>Understand the risk</h3>
+        <p>Bring relevant context together to help analysts assess severity and decide what to do next.</p>
+      </article>
+
+      <article class="ph-step">
+        <span class="ph-step-num">03 / RESPOND</span>
+        <h3>Coordinate action</h3>
+        <p>Support alerting, reporting and response workflows with human review for consequential actions.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="ph-section dark">
+  <div class="section-inner ph-dashboard">
+
+    <div class="ph-dashboard-copy">
+      <span class="ph-kicker">SECURITY DASHBOARD</span>
+      <h2>Know what's happening across your security environment.</h2>
+      <p>
+        PhisAegis is planned to provide a central view of findings
+        and reporting, helping teams understand what has been detected
+        and where attention may be needed.
+      </p>
+      <p style="font-size:12px;color:#718198">
+        Illustrative dashboard preview — not a live product.
+      </p>
+    </div>
+
+    <div class="ph-dash">
+
+      <div class="ph-dash-top">
+        <span><i class="fa-solid fa-shield-halved"></i> PhisAegis Overview</span>
+        <span style="color:#68d7ad">● CONCEPT</span>
+      </div>
+
+      <div class="ph-metrics">
+        <div class="ph-metric">
+          <strong>URL</strong>
+          <span>Threat analysis</span>
+        </div>
+
+        <div class="ph-metric">
+          <strong>Mail</strong>
+          <span>Email signals</span>
+        </div>
+
+        <div class="ph-metric">
+          <strong>Risk</strong>
+          <span>Risk reporting</span>
+        </div>
+      </div>
+
+      <div class="ph-alert">
+        <i class="fa-solid fa-link"></i>
+        <div>
+          <strong>Suspicious link review</strong>
+          <small>Illustrative detection workflow</small>
+        </div>
+      </div>
+
+      <div class="ph-alert">
+        <i class="fa-solid fa-envelope"></i>
+        <div>
+          <strong>Email threat indicator</strong>
+          <small>Illustrative investigation item</small>
+        </div>
+      </div>
+
+      <div class="ph-alert">
+        <i class="fa-solid fa-globe"></i>
+        <div>
+          <strong>Lookalike domain signal</strong>
+          <small>Illustrative monitoring item</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="ph-section">
+  <div class="section-inner">
+
+    <div class="ph-cta">
+      <span class="ph-kicker">JOIN THE EARLY ACCESS LIST</span>
+
+      <h2>
+        Be among the first to experience
+        <span class="ph-gradient">PhisAegis.</span>
+      </h2>
+
+      <p>
+        Interested in phishing defence for your organisation?
+        Contact UcyAegis to register your interest and request
+        early-access information.
+      </p>
+
+      <div class="ph-actions" style="justify-content:center">
+        <a class="button primary" href="contact.html">
+          Request Early Access →
+        </a>
+
+        <a class="button secondary" href="products.html">
+          Explore UcyAegis Platform
+        </a>
+      </div>
+
+      <p style="font-size:11px;margin-top:20px">
+        PhisAegis is in development. Features and availability may change before launch.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-grid">
+
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img src="assets/ucyaegis-logo.jpeg" width="38" height="38" alt="">
+        <span>UCYAEGIS</span>
+      </a>
+      <p>Cybersecurity products and a connected platform for a more resilient digital world.</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Company</h3>
+      <a href="about.html">About UcyAegis</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Products</h3>
+      <a href="products.html">Products & Platform</a>
+      <a href="phishaegis.html">PhisAegis</a>
+    </div>
+
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a href="resources.html">Resources</a>
+      <a href="contact.html">Early Access</a>
+    </div>
+
+  </div>
+
+  <div class="section-inner footer-bottom">
+    <span>© <span data-year></span> UcyAegis. All rights reserved.</span>
+    <span>Built around real-world security.</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+
+</body>
+</html>
